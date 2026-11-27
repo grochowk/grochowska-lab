@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grochowska Lab</title>
+<meta name="description" content="Research Group Synaptic Proteostasis">
+<!--
+  HOW TO EDIT THIS SITE
+  - Images go in a folder called "images" next to this file. File names used:
+      images/logo-light-medium.png (menu logo), images/slide-1.jpg ... (slider, square images),
+      images/research-1.jpg, images/research-2.jpg, images/research-3.jpg,
+      images/news-*.jpg, images/team-*.jpg, images/pub-*.jpg,
+      images/funder-*.png, images/host-*.png
+    Until an image exists, a grey placeholder is shown instead.
+  - News, team, alumni, publications and funding are edited in the
+    "CONTENT" block near the bottom of this file (one entry per item).
+  - Research and contact text are edited directly in the HTML below.
+-->
+<style>
+/* VOICE: calm, clean academic lab page; white ground, lots of air
+   IDEA: a lab "visit card" - one scrolling page with a fixed thin menu
+   PICTURE: two large images flanking the group name in the hero
+   COLOUR and TYPE: white, near-black ink, one deep teal accent; Arial only
+   LAYOUT: sticky shaded bar, centred sections up to 1140px, stacks on phones */
+:root{--bg:#fff;--ink:#1d2327;--muted:#5b6670;--line:#e6e9ec;--soft:#f4f6f7;--accent:#01509a;--accent-d:#013d75;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card-inner{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:var(--accent)}a:hover{color:var(--accent-d)}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ---------- menu bar ---------- */
+.nav{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.12)}
+.nav-in{max-width:1240px;margin:0 auto;height:72px;padding:0 max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px;white-space:nowrap}
+.logo img{height:56px;width:auto}
+@media (max-width:820px){.logo img{height:46px}}
+.logo .mark{width:36px;height:36px;border-radius:50%;background:#2a5fa0;color:#fff;display:grid;place-items:center;font-size:14px;letter-spacing:.5px}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:10px 12px;color:var(--ink);text-decoration:none;font-size:15px;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--accent)}
+.menu a.on{color:var(--accent);border-bottom-color:var(--accent)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;padding:10px}
+.burger span{display:block;height:2px;background:var(--ink);margin:5px 0;border-radius:2px}
+@media (max-width:820px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#fff;box-shadow:0 8px 12px rgba(0,0,0,.08);padding:8px 0}
+  .menu.open{display:flex}
+  .menu a{padding:12px max(4vw,16px);border-bottom:0}
+}
+
+/* ---------- image placeholder ---------- */
+.ph{position:relative;background:linear-gradient(135deg,#e9eef1,#d9e2e7);overflow:hidden}
+.ph::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;color:#7d8b95;font-size:13px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* ---------- sections ---------- */
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.band.alt{background:var(--soft)}
+.wrap{max-width:1140px;margin:0 auto}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0 0 clamp(24px,3vw,40px);text-align:center;font-weight:700}
+h3{font-size:20px;line-height:1.3;margin:0 0 8px}
+
+/* hero: title + slider */
+.hero{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,64px) max(4vw,16px) clamp(16px,3vw,32px)}
+.hero-txt{text-align:center;margin-bottom:clamp(24px,3.5vw,40px)}
+.hero-txt .kicker{font-size:clamp(16px,1.6vw,20px);color:var(--muted);margin:0 0 6px}
+.hero-txt h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+.hero-txt .rule{width:56px;height:3px;background:var(--accent);margin:20px auto 0}
+.slider{position:relative}
+.track{--gap:14px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc((100% - 2*var(--gap))/3);scroll-snap-align:start;aspect-ratio:1/1;border-radius:4px;background:#111}
+.slide:first-child{margin-left:auto}.slide:last-child{margin-right:auto}
+.slide img{object-fit:contain}
+@media (max-width:900px){.slide{flex-basis:calc((100% - var(--gap))/2)}}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);box-shadow:0 1px 6px rgba(0,0,0,.2);cursor:pointer;font:22px/1 Arial,sans-serif;color:var(--ink);z-index:2}
+.arrow:hover{background:#fff;color:var(--accent)}
+.arrow.prev{left:-8px}.arrow.next{right:-8px}
+.arrow[hidden]{display:none}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#c9d2d8}
+.dots button.on::before{background:var(--accent)}
+@media (max-width:600px){.slide{flex-basis:100%}.arrow{width:38px;height:38px;font-size:18px}}
+/* news */
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.news-item{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.news-item .ph{flex:none;width:96px;height:96px;border-radius:4px}
+.news-item .date{font-size:13px;color:var(--muted);margin:0 0 2px}
+.news-item p{margin:0}
+
+.more-wrap{text-align:center;margin-top:24px}
+.more{font:15px Arial,Helvetica,sans-serif;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:4px;padding:10px 20px;min-height:44px;cursor:pointer}
+.more:hover{background:var(--accent);color:#fff}
+@media (max-width:760px){.news{grid-template-columns:1fr}.news-item .ph{width:76px;height:76px}}
+
+/* research */
+.topic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
+.topic:last-child{margin-bottom:0}
+.topic:nth-child(even) .ph{order:2}
+.topic .ph{aspect-ratio:3/2;border-radius:4px}
+.topic p{margin:0 0 12px;max-width:62ch}
+.intro{max-width:760px;margin:0 auto clamp(32px,4vw,52px);text-align:center;font-size:17px}
+@media (max-width:700px){.topic{grid-template-columns:1fr}.topic:nth-child(even) .ph{order:0}}
+
+/* team */
+.team{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.team .card{flex:0 1 240px}
+.card{perspective:1000px;height:330px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center;width:100%}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;padding:22px 18px;display:flex;flex-direction:column;align-items:center}
+.front{background:#fff}
+.card:hover .front{box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.back{background:var(--accent);color:#fff;transform:rotateY(180deg);justify-content:center;font-size:15px;line-height:1.55}
+.front .ph{width:160px;height:160px;border-radius:50%;margin-bottom:16px}
+.front .name{font-weight:700;font-size:18px;margin:0}
+.front .role{color:var(--muted);font-size:15px;margin:4px 0 0}
+.front .hint{margin-top:auto;font-size:13px;color:var(--accent)}
+.back .name{font-weight:700;margin:0 0 10px}
+.back p{margin:0}
+.alumni{max-width:760px;margin:0 auto;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px}
+.alumni li{padding:8px 0;border-bottom:1px solid var(--line)}
+.alumni .r{color:var(--muted);font-size:14px}
+@media (max-width:600px){.alumni{grid-template-columns:1fr}}
+
+/* publications */
+.pubs{max-width:960px;margin:0 auto}
+.pub{display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
+.pub .ph{flex:none;width:150px;aspect-ratio:3/2;border-radius:4px}
+.pub .t{font-weight:700;font-size:17px;margin:0 0 4px;line-height:1.35}
+.pub .a{margin:0 0 2px;color:var(--ink)}
+.pub .j{margin:0 0 10px;color:var(--muted);font-style:italic}
+.btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:4px 12px;border-radius:4px;font-size:14px;text-decoration:none}
+.btn:hover{background:var(--accent);color:#fff}
+@media (max-width:560px){.pub .ph{width:90px}}
+
+/* funding & logos */
+.sub{font-size:18px;text-align:center;color:var(--muted);margin:0 0 20px}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 36px;margin-bottom:40px}
+.logos:last-child{margin-bottom:0}
+.logo-tile{display:flex;align-items:center;justify-content:center;width:180px;height:90px;padding:10px;border-radius:6px;text-decoration:none;transition:transform .2s}
+.logo-tile:hover{transform:translateY(-2px)}
+.logo-tile img{max-width:100%;max-height:100%;object-fit:contain}
+.logo-tile .txt{color:var(--ink);font-weight:700;font-size:15px;text-align:center;line-height:1.3}
+.logo-tile.blank{background:#fff;border:1px dashed #c9d2d8}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);max-width:960px;margin:0 auto 48px}
+.contact h2{text-align:left;margin-bottom:12px}
+.contact p{margin:0 0 16px}
+.mail{display:flex;align-items:center;gap:12px;font-size:17px}
+.mail svg{flex:none;width:22px;height:22px;fill:var(--accent)}
+@media (max-width:700px){.contact{grid-template-columns:1fr}}
+
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px;border-top:1px solid var(--line)}
+.sample{font-size:13px;color:var(--muted);text-align:center;margin:18px 0 0}
+
+/* ===== dark top: slider + news ===== */
+.hero-band,#news{background:#0b0d10;color:#e9ecef}
+.hero-band .hero-txt h1,#news h2{color:#fff}
+.hero-band .hero-txt .kicker{color:#aeb7c0}
+.hero-band .hero-txt .rule{background:#5b9bd5}
+.hero-band .dots button::before{background:#3d454d}
+.hero-band .dots button.on::before{background:#5b9bd5}
+.hero-band .slide{background:#000}
+#news{padding-top:clamp(16px,3vw,40px)}
+#news .news-item{border-bottom-color:#262c32}
+#news .date,#news .sample{color:#9aa4ad}
+#news a{color:#8ec0f0}#news a:hover{color:#fff}
+#news .ph{background:linear-gradient(135deg,#1d2329,#151a1f)}
+#news .ph::after{color:#6c7782}
+#news .more{background:transparent;color:#fff;border-color:#fff}
+#news .more:hover{background:#fff;color:#0b0d10}
+#news :focus-visible{outline-color:#8ec0f0}
+
+/* ===== dark menu bar ===== */
+.nav{background:#0b0d10;box-shadow:0 1px 0 rgba(255,255,255,.07),0 2px 10px rgba(0,0,0,.25)}
+.menu a{color:#dfe5ec}
+.menu a:hover{color:#fff}
+.menu a.on{color:#fff;border-bottom-color:#8ec0f0}
+.burger span{background:#fff}
+@media (max-width:820px){.menu{background:#0b0d10;box-shadow:0 8px 12px rgba(0,0,0,.3)}}
+.nav :focus-visible{outline-color:#8ec0f0}
+/* group photo */
+.group-photo{max-width:900px;margin:0 auto clamp(32px,5vw,56px);text-align:center}
+.group-photo img{width:100%;height:auto;border-radius:6px}
+.group-photo figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+/* bio cards grow to fit their text */
+.team{align-items:flex-start}
+.team .card{flex:0 1 260px;height:auto;transition:height .5s}
+.card-inner{height:100%}
+.front{position:relative;min-height:330px}
+.back{bottom:auto;min-height:100%}
+/* Bluesky link next to email */
+.mail .social{display:inline-flex;margin-left:8px;transition:opacity .2s}
+.mail .social:hover{opacity:.7}
+.mail .social img{width:24px;height:24px}
+.pub .ph{display:none}
+/* funding: agency logo + project logo glued together */
+.fund-pair{display:inline-flex;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.fund-logo{display:flex;align-items:center;justify-content:center;height:88px;padding:14px 18px;min-width:88px;text-decoration:none;transition:background .2s}
+.fund-logo:hover{background:var(--soft)}
+.fund-logo+.fund-logo{border-left:1px solid var(--line)}
+.fund-logo img{height:56px;width:auto;max-width:170px;object-fit:contain}
+.fund-logo .txt{font-weight:700;font-size:14px;line-height:1.3;color:var(--ink);text-align:center;max-width:130px}
+@media (max-width:600px){.fund-logo{height:72px;padding:10px 12px}.fund-logo img{height:44px;max-width:120px}}
+/* funding pairs: equal-size boxes, rows centred */
+.fund-pair{width:340px;max-width:100%}
+.fund-logo{flex:1 1 0;min-width:0}
+.fund-logo img{max-width:100%}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Grochowska Lab – back to top">
+      <span class="mark" id="logoMark">GL</span>
+      <img id="logoImg" src="images/logo-light-medium.png" alt="SYNPRO logo" hidden>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#news">News</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#funding">Funding</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero-band"><section class="hero" aria-label="Introduction">
+  <div class="hero-txt">
+    <p class="kicker">Research Group</p>
+    <h1>Synaptic Proteostasis</h1>
+    <div class="rule"></div>
+  </div>
+  <div class="slider" aria-roledescription="carousel" aria-label="Lab images">
+    <div class="track" id="track" tabindex="0">
+      <div class="slide ph" data-label="Slide 1"><img src="images/slide-1.jpg" alt="Neurons with branching dendrites, fluorescence image"></div>
+      <div class="slide ph" data-label="Slide 2"><img src="images/slide-2.jpg" alt="Two-photon image of a neuron with lysosomes, with a magnified inset of the cell body"></div>
+      <div class="slide ph" data-label="Slide 3"><img src="images/slide-3.jpg" alt="Fluorescence image of a neuronal cell body and dendrite with bright puncta"></div>
+      <div class="slide ph" data-label="Slide 4"><img src="images/slide-4.jpg" alt="A single neuron with long dendrites on a pale background"></div>
+    </div>
+    <button class="arrow prev" id="prev" aria-label="Previous image">&#8249;</button>
+    <button class="arrow next" id="next" aria-label="Next image">&#8250;</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</section></div>
+
+<section class="band" id="news">
+  <div class="wrap">
+    <h2>News</h2>
+    <div class="news" id="newsList"></div>
+    <div class="more-wrap"><button class="more" id="moreNews" type="button" aria-expanded="false" hidden>Show older news</button></div>
+  </div>
+</section>
+
+<section class="band alt" id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <p class="intro">The Grochowska lab was funded in 2025. We investigate machineries regulating protein balance in the central nervous system. Of particular interests are neurons, postmitotic cells characterized by complex cytoarchitecture, with long dendrites and axons supporting the activity of thousands of synapses. Using fluorescence microscopy techniques we decipher neuronal mechanisms regulating protein degradation and how the disruption of these processes can contribute to the onset of age-related, neurodegenerative diseases.</p>
+
+    <div class="topic">
+      <div class="ph" style="aspect-ratio:850/250" data-label="Research image 1"><img src="images/research-1.jpg" alt=""></div>
+      <div>
+        <h3>Lysosomal exocytosis of metastable proteins to control synaptic function</h3>
+        <p>Within the framework of the ERC Starting Grant project, LEXSYN (10.3030/101161748), we investigate neuronal lysosomal exocytosis. In our previous work (<a href="10.1016/j.celrep.2023.112998">Grochowska et al., 2023</a>), we demonstrated that lysosome, a main degradative organelle, can release protein cargo to the extracellular space in activity-dependent manner. Of particular interest are proteins whose cellular copy number balances on the aggregation tipping point making them more prone to losing equilibrium and be more susceptible to aggregation - so-called metastable proteome. Key questions include: How is this process regulated in the brain? What are the consequences of lysosomal fusion with the plasma membrane? Can glial cells sense lysosomal fusion? Can we manipulate this process to prevent protein aggregation associated with age-related neurodegenerative diseases like Huntington's disease, Alzheimer's disease, and Frontotemporal dementia?</p>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="ph" style="aspect-ratio:850/450" data-label="Research image 2"><img src="images/research-2.jpg" alt=""></div>
+      <div>
+        <h3>The Role of Chaperone-mediated Endolysosomal Degradation (CMED) in Presynaptic Proteostasis</h3>
+        <p>Many presynaptic proteins, like Bassoon and Piccolo, are large, short-lived, and poorly soluble; they belong to the supersaturated proteome – a group of proteins balancing at the aggregation tipping point. These proteins undergo liquid-liquid phase separation to form presynaptic condensates while maintaining continuous exchange between condensed and cytosolic phases. It is unclear, however, which machineries regulate the turnover of these proteins and how are they regulate presynaptic function. Within the framework of (<a href="https://syntophagy.de/">FOR5228 Syntophagy</a>), together with teams headed by Noam Ziv (Haifa, Israel) and Christian Rosenmund (Berlin, Germany), we will employ nanoscopy techniques, advanced live-imaging assays, correlative light-electron microscopy, and mass spectrometry to provide a systematic description of mechanisms regulating presynaptic proteome. We particularly focus on the chaperone-mediated endolysosomal degradation (CMED) – an umbrella term encompassing both chaperone-mediated autophagy (CMA) and endosomal microautophagy (eMI) – in presynaptic protein homeostasis.</p>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="ph" style="aspect-ratio:780/380" data-label="Research image 3"><img src="images/research-3.jpeg" alt=""></div>
+      <div>
+        <h3>Molecular mechanisms of long-term synaptic plasticity in inhibitory parvalbumin interneurons to modulate fast network oscillations</h3>
+        <p>Parvalbumin interneurons (PVs) have been identified as important generators of neuronal network oscillations. Emerging evidence indicates that the strength of reciprocal PV inhibition is adjusted through cell-autonomous mechanisms, yet the molecular rules governing their postsynaptic plasticity remain unknown. Together with Tatjana Tchumatchenko (Bonn, Germany) we integrate experimental and computational approaches to elucidate those rules and investigate how lysosome-controlled protein synthesis and degradation regulate inhibitory coupling between PVs and fast network oscillations in vitro in organotypic slices and in vivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="team">
+  <div class="wrap">
+    <h2>Team</h2>
+    <figure class="group-photo">
+      <img src="images/team.jpg" alt="The Grochowska Lab team">
+      <figcaption>SynPro team in May 2026</figcaption>
+    </figure>
+    <div id="teamGroups"></div>
+    <h2 style="margin-top:clamp(48px,6vw,72px)">Alumni</h2>
+    <ul class="alumni" id="alumniList"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="publications">
+  <div class="wrap">
+    <h2>Selected Publications</h2>
+    <div class="pubs" id="pubList"></div>
+  </div>
+</section>
+
+<section class="band" id="funding">
+  <div class="wrap">
+    <h2>Funding</h2>
+    <p class="sub">Current</p>
+    <div class="logos" id="fundCurrent"></div>
+    <p class="sub">Past</p>
+    <div class="logos" id="fundPast"></div>
+  </div>
+</section>
+
+<section class="band alt" id="contact">
+  <div class="contact">
+    <div>
+      <h2>Contact</h2>
+    </div>
+    <div>
+      <p>We are always happy to hear from prospective students, postdocs and collaborators. Please get in touch by email. All currently open positions are advertised on the FENS job market.</p>
+      <p class="mail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z"/></svg>
+        <a href="mailto: katarzyna.grochowska@zmnh.uni-hamburg.de">contact us!</a>
+                <a class="social" href="https://bsky.app/profile/kasiagrochowska.bsky.social" target="_blank" rel="noopener" aria-label="Our lab on Bluesky"><img src="images/bluesky.svg" alt="Bluesky"></a>
+      </p>
+    </div>
+  </div>
+  <div class="logos" id="hostLogos"></div>
+</section>
+
+</main>
+
+<footer>© <span id="yr"></span> Grochowska Lab – Research Group Synaptic Proteostasis</footer>
+
+<script>
+{
+/* =====================================================================
+   CONTENT – edit the entries below. Copy a { ... } block to add one more.
+   ===================================================================== */
+
+const NEWS = [
+  { date:"November 2026", img:"images/news-1.jpg",
+    text:'Our project A04 within CRC1794 was funded!' },
+  { date:"November 2026", img:"images/news-2.jpg",
+    text:'Our paper on behavioral phenotyping of CAG140, HD mouse model, is out – <a href="https://www.sciencedirect.com/science/article/pii/S0166432826005589?via%3Dihub">read it here</a>.' },
+  { date:"October 2026", img:"images/news-graduation-black.jpg",
+    text:"Freddy has successfully defended his BSc thesis. Congratulations!" },
+  { date:"June 2026", img:"images/team-placeholder-woman.jpg",
+    text:"Iuliia Sibgatulina has joined our group to conduct her MSc thesis. Welcome Iuliia!" },
+  { date:"June 2026", img:"images/Evangelos.jpeg",
+    text:"Evangelos Masis has joined our group to conduct his MSc thesis. Welcome Evangelos!" },
+  { date:"April 2026", img:"images/Selin.jpeg",
+    text:"Selin Kiran has joined the team! Her PhD project will focus on deciphering of machineries regulating presynaptic protein homeostasis within FOR5228. Welcome Selin!" },
+  { date:"November 2025", img:"images/news-6.jpg",
+    text:"Angeliki Nomikou has joined the team! Her PhD project will focus on the manipulation of lysosomal secretion with light. Welcome Angeliki!" },
+  { date:"October 2025", img:"images/Freddy.jpeg",
+    text:"Frederick Steinbreder has joined us for the lab rotation and his bachelor thesis. Welcome Frederick!" },
+  { date:"September 2025", img:"images/biospektrum.jpeg",
+    text:'a BIOspektrum article on "How do neuronal lysosomes maintain functional synapses?" is now online – <a href="https://rdcu.be/eEdBR">read it here</a>.' },
+  { date:"September 2025", img:"images/Daniela.jpeg",
+    text:"Daniela Beckmann has joined us as a postdoctoral scientist. Welcome Daniela!" },
+];
+/* How many of the newest items to show before the "Show older news" button */
+const NEWS_SHOWN = 4;
+
+const TEAM = [
+  { name:"Dr. Katarzyna M. Grochowska", role:"Group Leader", img:"images/team-pi.jpg",
+    bio:"I am a synapse biologist fascinated by fluorescence microscopy (never gets boring!). My passion for neuroscience started during MSc thesis work in the lab of Prof. Kaczmarek (Nencki Institute of Experimental Biology, Warsaw, Poland). Following PhD work on excitation-transcription coupling in context of neurodegenerative diseases under the supervision of Prof. Kreutz (Leibniz Institute for Neurobiology), I became interested in the molecular machineries regulating protein homeostasis in brain. Especially how lysosomes, a cellular centre regulating protein and lipid turnover, shape synaptic function." },
+  { name:"Peggy Putthoff", role:"Technical Assistant", img:"images/team-2.jpg",
+    bio:"Placeholder" },
+  { name:"Dr. Daniela Beckmann", role:"Postdoctoral Researcher", img:"images/Daniela.jpeg",
+    bio:"Placeholder" },
+  { name:"Angeliki Nomikou", role:"PhD Student", img:"images/team-3.jpg",
+    bio:"Placeholder" },
+  { name:"Selin Kiran", role:"PhD Student", img:"images/Selin.jpeg",
+    bio:"Placeholder" },
+  { name:"Iuliia Sibgatulina", role:"MSc Student", img:"images/team-placeholder-woman.jpg",
+    bio:"Placeholder" },
+  { name:"Evangelos Masis", role:"MSc Student", img:"images/Evangelos.jpeg",
+    bio:"Placeholder" }
+];
+
+const ALUMNI = [
+  { name:"Frederick Steinbreder", role:"BSc Student 2026" },
+];
+
+const PUBS = [
+  { title:"Cognitive impairments in a mouse model for Huntington's disease correlate with presymptomatic locomotion and the number of CAG repeats", authors:"Jung O, Hoffmeister-Ullerich S, Omriouate A, Plumhoff J, Kreutz MR, Grochowska KM, Morellini F",
+    journal:"Behavioural Brain Research, 2026", doi:"10.1016/j.bbr.2026.116582", img:"images/pub-1.jpg" },
+  { title:"From degradation to plasticity – how do neuronal lysosomes maintain functional synapses? ", authors:"Grochowska KM",
+    journal:"Biospektrum, 2025", doi:"10.1007/s12268-0252527-4", img:"images/pub-1.jpg" },
+  { title:"A Screen of Plant-Based Natural Products Revealed That Quercetin Prevents Pyroglutamylated Amyloid-β (Aβ3(pE)-42) Uptake in Astrocytes As Well As Resulting Astrogliosis and Synaptic Dysfunction. ", authors:"Arndt H, Bachurski M, Yuanxiang P, Franke K, Wessjohann LA, Kreutz MR#, Grochowska KM",
+    journal:"Molecular Neurobiology, 2024", doi:"110.1007/s12035-024-04509-6", img:"images/pub-2.jpg" },
+  { title:"A liaison between chaperone-mediated autophagy and exocytotic lysosomes controls the dendritic metastable proteome.", authors:"Grochowska KM, Kreutz MR",
+    journal:"Autophagy, 2024", doi:"10.1080/15548627.2023.2274256", img:"images/pub-2.jpg" },
+  { title:"Astrocytic uptake of posttranslationally modified amyloid-β leads to endolysosomal system disruption and induction of pro-inflammatory signaling.", authors:"Wirth S, Schlößer A,  Beiersdorfer A,  Schweizer M,  Lohr C, Grochowska KM",
+    journal:"Glia, 2024", doi:"10.1002/glia.24539", img:"images/pub-3.jpg" },
+  { title:"Chaperone-mediated autophagy in neuronal dendrites utilizes activity-dependent lysosomal exocytosis for protein disposal.", authors:"Grochowska KM, Sperveslage M, Raman R, Failla AV, Głów D, Schulze C, Laprell L, Fehse B, Kreutz MR",
+    journal:"Cell Reports, 2023", doi:"10.1016/j.celrep.2023.112998", img:"images/pub-3.jpg" },
+  { title:"The needs of a synapse-How local organelles serve synaptic proteostasis.", authors:"Grochowska KM, Andres-Alonso M, Karpova A, Kreutz MR",
+    journal:"EMBO, 2022", doi:"10.15252/embj.2021110057", img:"images/pub-3.jpg" }
+];
+/* doi: put only the DOI itself, e.g. "10.1038/s41586-020-0000-0" */
+
+const FUNDING_CURRENT = [
+  { name:"DFG", url:"https://www.dfg.de/de/aktuelles/neuigkeiten-themen/pressemitteilungen/2026/pressemitteilung-nr-47", img:"images/funder-dfg.png",
+    project:"CRC1794 – project A04", projectUrl:"https://www.dfg.de/de/aktuelles/neuigkeiten-themen/pressemitteilungen/2026/pressemitteilung-nr-47", projectImg:"images/neurosign.png" },
+  { name:"DFG", url:"https://syntophagy.de/", img:"images/funder-dfg.png",
+    project:"FOR5228", projectUrl:"https://syntophagy.de/rp10n/", projectImg:"images/syntophagy-logo.svg" },
+  { name:"ERC", url:"https://cordis.europa.eu/programme/id/HORIZON", img:"images/ERC.png",
+    project:"CRC1794 – project A04", projectUrl:"https://cordis.europa.eu/project/id/101161748", projectImg:"images/lexsyn.png" },
+  { name:"Neural resources of cognition", url:"https://sfb1436.de/", img:"images/funder-dfg.png",
+    project:"CRC1436", projectUrl:"https://sfb1436.de/projects/a02-shaping-neuronal-engram-ensembles-through-excitation-transcription-coupling/", projectImg:"images/cognition.png" }
+];
+const FUNDING_PAST = [
+  { name:"Alzheimer Forschung Initiative e.V.", url:"https://www.alzheimer-forschung.de/forschung/forschungsprojekte/projektdatenbank/projekt/die-rolle-des-risiko-faktors-apoe4-bei-der-entfernung-des-giftigen-amyloid-beta-proteins/", img:"images/afi.png" }
+];
+
+const HOSTS = [
+  { name:"University Medical Center Hamburg-Eppendorf", url:"https://www.uke.de/english/index.html", img:"images/uke.png" },
+  { name:"Center for Molecular Neurobiology Hamburg", url:"https://www.uke.de/english/departments-institutes/centers/center-for-molecular-neurobiology-hamburg-(zmnh)/index.html", img:"images/zmnh.png" }
+];
+
+/* =====================================================================
+   PAGE CODE – no need to edit below this line
+   ===================================================================== */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ph = (src, label) => `<div class="ph" data-label="${esc(label)}"><img src="${esc(src)}" alt=""></div>`;
+
+document.getElementById('newsList').innerHTML = NEWS.map((n, i) => `
+  <article class="news-item${i >= NEWS_SHOWN ? ' older' : ''}"${i >= NEWS_SHOWN ? ' hidden' : ''}>${ph(n.img,'Image')}
+    <div><p class="date">${esc(n.date)}</p><p>${n.text}</p></div>
+  </article>`).join('');
+
+const moreBtn = document.getElementById('moreNews');
+if (NEWS.length > NEWS_SHOWN) {
+  moreBtn.hidden = false;
+  moreBtn.addEventListener('click', () => {
+    const open = moreBtn.getAttribute('aria-expanded') !== 'true';
+    for (const el of document.querySelectorAll('.news-item.older')) el.hidden = !open;
+    moreBtn.setAttribute('aria-expanded', open);
+    moreBtn.textContent = open ? 'Show fewer news' : 'Show older news';
+    if (!open) document.getElementById('news').scrollIntoView();
+  });
+}
+
+document.getElementById('teamGroups').innerHTML = `<div class="team">${TEAM.map(p => `
+    <button class="card" type="button" aria-pressed="false" aria-label="${esc(p.name)}, ${esc(p.role)} – show description">
+      <div class="card-inner">
+        <div class="face front">${ph(p.img,'Photo')}
+          <p class="name">${esc(p.name)}</p><p class="role">${esc(p.role)}</p>
+          <span class="hint">Click to read more</span>
+        </div>
+        <div class="face back"><p class="name">${esc(p.name)}</p><p>${esc(p.bio)}</p></div>
+      </div>
+    </button>`).join('')}
+  </div>`;
+
+document.getElementById('alumniList').innerHTML = ALUMNI.map(a =>
+  `<li><strong>${esc(a.name)}</strong><br><span class="r">${esc(a.role)}</span></li>`).join('');
+
+document.getElementById('pubList').innerHTML = PUBS.map(p => `
+  <article class="pub">${ph(p.img,'Thumbnail')}
+    <div><p class="t">${esc(p.title)}</p><p class="a">${esc(p.authors)}</p><p class="j">${esc(p.journal)}</p>
+    ${p.doi ? `<a class="btn" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : `<span class="btn" aria-disabled="true">DOI</span>`}
+    </div>
+  </article>`).join('');
+
+const logos = list => list.map(f => `
+  <a class="logo-tile blank" href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.name)}">
+    <img src="${esc(f.img)}" alt="${esc(f.name)}" hidden><span class="txt">${esc(f.name)}</span>
+  </a>`).join('');
+const fundLogo = (name, url, img) => `
+  <a class="fund-logo" href="${esc(url || '#')}" target="_blank" rel="noopener" title="${esc(name)}">
+    <img src="${esc(img)}" alt="${esc(name)}" hidden><span class="txt">${esc(name)}</span>
+  </a>`;
+const pairs = list => list.map(f => `<div class="fund-pair">${fundLogo(f.name, f.url, f.img)}${
+  f.project ? fundLogo(f.project, f.projectUrl, f.projectImg) : ''}</div>`).join('');
+document.getElementById('fundCurrent').innerHTML = pairs(FUNDING_CURRENT);
+document.getElementById('fundPast').innerHTML = pairs(FUNDING_PAST);
+document.getElementById('hostLogos').innerHTML = logos(HOSTS);
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* images: keep the placeholder until a real image loads */
+const hideBroken = img => { if (img.complete && img.naturalWidth === 0) img.remove(); };
+for (const img of document.querySelectorAll('.ph img')) {
+  img.addEventListener('error', () => img.remove());
+  hideBroken(img);
+}
+/* logo tiles and the menu logo: show the image only when it loads */
+const showIfLoaded = (img, onShow) => {
+  const ok = () => { img.hidden = false; onShow && onShow(); };
+  if (img.complete && img.naturalWidth > 0) ok(); else img.addEventListener('load', ok);
+};
+for (const img of document.querySelectorAll('.logo-tile img, .fund-logo img')) {
+  showIfLoaded(img, () => { const t = img.closest('.logo-tile, .fund-logo'); t.classList.remove('blank'); t.querySelector('.txt')?.remove(); });
+}
+showIfLoaded(document.getElementById('logoImg'), () => document.getElementById('logoMark').remove());
+
+/* image slider: shows 3 squares on wide screens, 2 on tablets, 1 on phones */
+const track = document.getElementById('track'), slides = [...track.children], dotsBox = document.getElementById('dots');
+const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+const step = () => slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+const perView = () => Math.max(1, Math.round((track.clientWidth + 14) / step()));
+const maxIdx = () => Math.max(0, slides.length - perView());
+const current = () => Math.round(track.scrollLeft / step());
+const go = i => { const m = maxIdx(); const n = i > m ? 0 : i < 0 ? m : i; track.scrollTo({ left: n * step() }); };
+const mark = () => { const c = current(); [...dotsBox.children].forEach((d, i) => d.classList.toggle('on', i === c)); };
+const build = () => {
+  const m = maxIdx();
+  dotsBox.innerHTML = m ? Array.from({ length: m + 1 }, (_, i) => `<button type="button" aria-label="Show image ${i+1}"></button>`).join('') : '';
+  [...dotsBox.children].forEach((d, i) => d.addEventListener('click', () => go(i)));
+  prevBtn.hidden = nextBtn.hidden = !m;
+  mark();
+};
+track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(mark, 60); });
+prevBtn.addEventListener('click', () => go(current() - 1));
+nextBtn.addEventListener('click', () => go(current() + 1));
+track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } });
+const sliderRO = new ResizeObserver(build); sliderRO.observe(track);
+/* auto-advance every 6 s; pauses while the pointer or keyboard focus is on the slider */
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = false;
+const sliderBox = track.parentElement;
+sliderBox.addEventListener('mouseenter', () => paused = true);
+sliderBox.addEventListener('mouseleave', () => paused = false);
+sliderBox.addEventListener('focusin', () => paused = true);
+sliderBox.addEventListener('focusout', () => paused = false);
+if (!still) setInterval(() => { if (!paused && !document.hidden && maxIdx()) go(current() + 1); }, 6000);
+
+/* flip team cards; a card grows only while its description is shown */
+document.getElementById('teamGroups').addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const front = c.querySelector('.front'), back = c.querySelector('.back');
+  const on = c.classList.toggle('flipped'); c.setAttribute('aria-pressed', on);
+  c.style.height = c.offsetHeight + 'px'; c.offsetHeight;
+  c.style.height = (on ? Math.max(front.offsetHeight, back.scrollHeight) : front.offsetHeight) + 'px';
+});
+
+/* mobile menu */
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+
+/* highlight the current section in the menu */
+const links = [...menu.querySelectorAll('a')];
+const spy = new IntersectionObserver(entries => {
+  for (const en of entries) if (en.isIntersecting) {
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+}
+</script>
+</body>
+</html>
